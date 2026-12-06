@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf6">
+<title>Gift Concierge</title>
+<link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><span class="mark" aria-hidden="true">✦</span> Gift Concierge <span class="small-label">Case competition demo</span></div>
+<div class="header-actions"><button type="button" id="open-friends" class="ghost" aria-expanded="false" aria-controls="profile-panel">Friends</button><button type="button" id="view-cart" class="ghost" aria-expanded="false" aria-controls="cart-panel">Cart</button><button type="button" id="open-radar" class="radar-button" aria-expanded="false" aria-controls="radar">Gift Radar</button><button type="button" id="reset" class="ghost">New chat</button></div>
+</div></header>
+<div id="workspace" class="workspace">
+<main class="shell">
+<section id="thread" class="thread" aria-label="Gift conversation">
+<div class="intro" id="intro"><h1>Let’s find them a gift.</h1><p>Tell me a little about who you’re shopping for.</p></div>
+<div id="conversation" role="log" aria-label="Conversation" aria-live="polite"></div>
+<div id="quick-replies" class="quick" aria-label="Suggested replies"></div>
+</section>
+<div class="composer-dock">
+<form id="chat-form" class="composer"><input id="chat" aria-label="Your message" placeholder="A gift for my friend who loves game night…" maxlength="350" autocomplete="off" required><button class="primary" type="submit">Send</button></form>
+<p>Offline demo · Friend details stay in this browser. Prices, stock, and trends are simulated.</p>
+</div>
+</main>
+<aside id="radar" class="radar-panel" aria-labelledby="radar-title" hidden>
+<div class="dialog-head"><h2 id="radar-title">Gift Radar</h2><button id="close-radar" type="button">Close</button></div>
+<p class="hint">Sample trends from eight simulated weeks. Pick a trend to bring it into the chat.</p>
+<div id="trends"></div>
+</aside>
+<aside id="profile-panel" class="radar-panel" aria-labelledby="friends-title" hidden>
+<div class="dialog-head"><h2 id="friends-title">Friends</h2><button id="close-friends" type="button">Close</button></div>
+<p class="hint drawer-copy">Say “Steven likes board games” or “I gave Steven Codenames” in chat.</p>
+<label class="toggle-label field"><input id="auto-save" type="checkbox" checked> Save friend details from chat</label>
+<label class="field">Select a friend<select id="recipient"></select></label>
+<div id="friend-overview" class="friend-card"></div>
+<p class="footnote">Profiles stay in this browser.</p>
+</aside>
+<aside id="cart-panel" class="radar-panel" aria-labelledby="cart-title" hidden>
+<div class="dialog-head"><h2 id="cart-title">Cart</h2><button id="close-cart" type="button">Close</button></div>
+<section id="cart-preview" class="friend-card" aria-label="Gift preview" hidden></section>
+<div id="cart-contents"></div>
+<p class="footnote">To keep an idea, try “add this gift to my friend Maya” in chat.</p>
+</aside>
+</div>
+<div id="tools-bin" hidden>
+<section id="occasion-panel" class="inline-panel">
+<h2>Upcoming occasions</h2>
+<div class="row"><label>Remind me ahead<select id="lead"><option value="3">3 days</option><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select></label><label class="toggle-label"><input id="holidays" type="checkbox" checked>Include holidays</label></div>
+<p class="footnote">Birthdays and holidays in the next 90 days. Import the calendar file for a reminder outside the app.</p>
+<div id="occasions"></div>
+</section>
+</div>
+<script src="./data/demo-data.js"></script>
+<script src="./src/concierge.js"></script>
+</body>
+</html>
